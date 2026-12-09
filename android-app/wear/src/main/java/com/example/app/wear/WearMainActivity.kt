@@ -43,6 +43,7 @@ class WearMainActivity : ComponentActivity() {
         Log.i(TAG, "Permission result: $results")
         if (hasPermission(Manifest.permission.BODY_SENSORS)) {
             HrMonitoringService.start(this)
+            requestBackgroundSensorsIfNeeded()
         } else {
             Log.w(TAG, "BODY_SENSORS not granted; monitoring will not start")
         }
@@ -70,11 +71,27 @@ class WearMainActivity : ComponentActivity() {
                 add(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
-        if (needed.isEmpty()) {
-            HrMonitoringService.start(this)
-        } else {
-            permissionLauncher.launch(needed.toTypedArray())
-        }
+        if (needed.isNotEmpty()) permissionLauncher.launch(needed.toTypedArray())
+        else requestBackgroundSensorsIfNeeded()
+    }
+
+    // Without it, a service Android restarts on its own (after a kill, at boot) runs
+    // "in the background" and gets no heart rate. Must be asked alone, after the rest.
+    private val backgroundLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted -> Log.i(TAG, "Background sensors granted=$granted") }
+
+    private fun requestBackgroundSensorsIfNeeded() {
+        val perm = if (Build.VERSION.SDK_INT >= 36) HEALTH_READ_IN_BACKGROUND
+            else Manifest.permission.BODY_SENSORS_BACKGROUND
+        if (!hasPermission(perm)) backgroundLauncher.launch(perm)
+    }
+
+    // Every time the app is opened, not only on a fresh launch: if the service died,
+    // reopening the app brings it back. Starting a running service is a no-op.
+    override fun onResume() {
+        super.onResume()
+        if (hasPermission(Manifest.permission.BODY_SENSORS)) HrMonitoringService.start(this)
     }
 
     private fun hasPermission(name: String): Boolean =
@@ -109,6 +126,7 @@ class WearMainActivity : ComponentActivity() {
     companion object {
         private const val TAG = "WearMainActivity"
         private const val HEALTH_READ_HEART_RATE = "android.permission.health.READ_HEART_RATE"
+        private const val HEALTH_READ_IN_BACKGROUND = "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"
     }
 }
 

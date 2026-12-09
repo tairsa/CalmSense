@@ -76,6 +76,12 @@ Carried over:
 
 ## אצל Claude
 
+- (2026-12-09) Watch stopped sending: HrMonitoringService on the watch had died and
+  opening the app didn't restart it (start was only in onCreate). 1.8.1 (branch
+  watch-service-restart, from main): starts it in onResume + asks for the background
+  health permission (API 36: READ_HEALTH_DATA_IN_BACKGROUND) so Android's own restarts
+  get heart rate. Root cause not proven (watch adb kept dropping). `retrain-alerts`
+  also claims 1.8.1: renumber it to 1.8.2 before merging it.
 - Watch → 1.5.0 when Alex sends its adb IP:port.
 - Next real release: confirm the daily notification appears (1.5.1 was installed from
   Settings before the 24 h check, so the notification path is still unseen).

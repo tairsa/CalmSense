@@ -4,6 +4,10 @@ Every shipped build, newest first. Versioning rules: VERSIONING.md.
 A release takes its notes from the section whose heading starts with its version
 and names the phone (`.github/workflows/release.yml`).
 
+## 1.8.1 · 2026-12-09 · phone + watch
+
+Watch: the heart-rate monitor comes back whenever you open CalmSense on the watch. Before, if Android had stopped it, the watch stayed silent until the app was fully closed and reopened. The watch also asks once for permission to read heart rate in the background ("Allow all the time"), so the monitor keeps working after Android restarts it on its own or after the watch reboots. Phone: no changes, renumbered to match.
+
 ## 1.8.0 · 2026-11-02 · phone + watch
 
 Settings → System status: one screen that shows whether everything works. Account, app version, last update check, watch (connected, off the wrist, or when it was last heard from), last successful upload, how many items wait to upload, whether the server answers, and when your personal model was last trained. Each row has a green, amber or red dot with plain words; Advanced mode adds exact times, error codes (`E-2 | 503`) and the queue by type. It refreshes when opened, live while open, and with "Check now". Read-only: no buttons that change anything. Watch: no changes, renumbered to match.

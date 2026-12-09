@@ -7,6 +7,7 @@
     <uses-permission android:name="android.permission.BODY_SENSORS_BACKGROUND" />
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Without this the watch app is subject to Doze, which defers delivery of
          the wake-up sensor batches the 5 s cadence depends on. Measured effect:
